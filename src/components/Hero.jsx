@@ -250,8 +250,8 @@ export default function Hero({ theme, setMode, setIsEasterEgg, isEasterEgg }) {
           visible: { transition: { staggerChildren: isEasterEgg ? 0 : 0.1 } },
         }}
       >
-        <p className="eyebrow mb-5 text-left">Trusted by teams at</p>
-        <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+        <p className="eyebrow mb-6 text-center lg:text-left">Trusted by teams at</p>
+        <div className="flex flex-wrap items-center justify-center lg:justify-between gap-4 sm:gap-6">
           {companyData.map((company, idx) => (
             <motion.div
               key={idx}
@@ -270,7 +270,7 @@ export default function Hero({ theme, setMode, setIsEasterEgg, isEasterEgg }) {
               <img
                 src={company.logo}
                 alt={company.name}
-                className="w-12 h-12 sm:w-14 sm:h-14 object-contain rounded-lg bg-white p-2 transition-all duration-300"
+                className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 object-contain rounded-xl bg-white p-3 sm:p-4 transition-all duration-300"
               />
 
               <AnimatePresence>
