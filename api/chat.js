@@ -56,6 +56,9 @@ export default async function handler(req) {
     if (userQuery.includes("cognizant") || userQuery.includes("ericsson") || userQuery.includes("india") || userQuery.includes("kuwait") || userQuery.includes("integration")) {
       relevantContext.otherExperience = knowledgeBase.experience.filter(e => e.company.includes("Cognizant") || e.company.includes("Ericsson"));
     }
+    if (/learn|edtech|educat|student|school|textbook|tutor|teach|course|lms|curricul|engag|ground|rag\b|retriev|citation|prism|mobile|react native/.test(userQuery)) {
+      relevantContext.learning = knowledgeBase.learning;
+    }
     if (/paper|publication|publish|scholar|aibio|segment|tumour|tumor|research|journal|author/.test(userQuery)) {
       relevantContext.publications = knowledgeBase.publications;
     }
