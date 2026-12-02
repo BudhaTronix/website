@@ -7,6 +7,7 @@ import { streamChat } from "../utils/chat";
 
 const suggestionChips = [
   { label: "About", query: "Who is Budhaditya?" },
+  { label: "AI for Learning", query: "Is your experience relevant to AI learning products grounded in textbooks?" },
   { label: "GenAI Projects", query: "What GenAI projects have you built?" },
   { label: "Expertise", query: "Tell me about your drone work." },
   { label: "Skills", query: "What is your tech stack?" },

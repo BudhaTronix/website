@@ -8,64 +8,236 @@
     "bio": "Senior AI Engineer based in Munich with 9+ years of experience across healthcare AI, GenAI, edge/on-device inference, computer vision, and AI-powered UAV systems. He owns end-to-end ML systems — data strategy, model development, validation, and production deployment — has published 3 peer-reviewed papers in medical AI and explainability, and mentors 10 students across VisionHealth and Weevils Drones."
   },
   "metrics": [
-    { "value": "≈97%", "label": "Inhalation-model accuracy" },
-    { "value": "~16 MB", "label": "On-device model size" },
-    { "value": "~200 ms", "label": "Real-time inference" },
-    { "value": "2", "label": "Clinical trials supported" },
-    { "value": "~2,300", "label": "Kata app users" },
-    { "value": "3", "label": "Peer-reviewed publications" },
-    { "value": "10", "label": "Students mentored" },
-    { "value": "9+", "label": "Years of experience" }
+    {
+      "value": "≈97%",
+      "label": "Inhalation-model accuracy"
+    },
+    {
+      "value": "~16 MB",
+      "label": "On-device model size"
+    },
+    {
+      "value": "~200 ms",
+      "label": "Real-time inference"
+    },
+    {
+      "value": "2",
+      "label": "Clinical trials supported"
+    },
+    {
+      "value": "~2,300",
+      "label": "Kata app users"
+    },
+    {
+      "value": "3",
+      "label": "Peer-reviewed publications"
+    },
+    {
+      "value": "10",
+      "label": "Students mentored"
+    },
+    {
+      "value": "9+",
+      "label": "Years of experience"
+    }
   ],
   "profile_snapshot": {
     "location": "Munich, Germany",
     "relocation": "Open to relocation within Germany",
     "residency": "Permanent residency (PR) holder",
     "work_mode": "Open to remote, hybrid, and onsite",
-    "languages": ["English (native)", "Bengali (native)", "Hindi (fluent)", "German (preparing B1)"],
+    "languages": [
+      "English (native)",
+      "Bengali (native)",
+      "Hindi (fluent)",
+      "German (preparing B1)"
+    ],
     "mentoring": "10 students mentored — 3 master students at VisionHealth, 7 interns at Weevils Drones"
+  },
+  "learning": {
+    "heading": "Grounded AI that keeps",
+    "heading_muted": "learners on track.",
+    "intro": "The work I enjoy most sits where an AI has to stay faithful to a source, coach a person through a skill in real time, and run reliably on a phone. I have shipped that combination in a clinical mobile app and built it again for grounded GenAI, and it is the same shape as an AI-native learning product grounded in the student's own textbook.",
+    "pillars": [
+      {
+        "source": "MedScribe · grounded RAG",
+        "title": "Answers grounded in the source, or no answer",
+        "evidence": "Built a retrieval pipeline that chunks a bilingual reference corpus, embeds it with BGE-M3, searches it in Qdrant and returns every answer with its sources (document, chunk, score). A score threshold refuses before the LLM can guess, and the system ships with evaluation for hit@k, MRR and refusal correctness.",
+        "facts": [
+          "RAG",
+          "Citations",
+          "Refusal threshold",
+          "Qdrant",
+          "Local LLM",
+          "Evaluation"
+        ],
+        "for_learning": "Answers pinned to the chapter and page they came from, and an honest \"this is not in your book\" when the evidence is weak.",
+        "link": "https://github.com/BudhaTronix/medscribe",
+        "link_label": "View on GitHub"
+      },
+      {
+        "source": "VisionHealth · Kata app",
+        "title": "Coaching a skill on the phone, in real time",
+        "evidence": "As sole AI engineer, shipped the AI behind a React Native app that trains patients to use their inhaler correctly: on-device audio models that detect inhalation, exhalation and spray at about 97% accuracy, around 200 ms and a 16 MB footprint on iOS and Android, with a switch to an Azure-hosted model when online. Used by about 2,300 people and validated in two clinical trials.",
+        "facts": [
+          "React Native",
+          "On-device AI",
+          "Offline first",
+          "Azure",
+          "~2,300 users",
+          "2 clinical trials"
+        ],
+        "for_learning": "Instant, private feedback loops that keep a learner engaged, even on a weak connection or offline."
+      },
+      {
+        "source": "JarvisFlow · learning UX",
+        "title": "Making exploration feel active, not passive",
+        "evidence": "Built a brainstorming and learning app where topics float as a mind map that the user navigates with hand gestures tracked in the browser (MediaPipe), with full keyboard and mouse fallbacks for accessibility and a service hook for LLM-driven topic expansion.",
+        "facts": [
+          "React",
+          "TypeScript",
+          "MediaPipe",
+          "FastAPI",
+          "Accessibility"
+        ],
+        "for_learning": "Interaction patterns that pull a student into a topic instead of letting attention drift to another tab.",
+        "link": "https://github.com/BudhaTronix/JarvisFlow",
+        "link_label": "View on GitHub"
+      },
+      {
+        "source": "Teaching & mentoring",
+        "title": "Teaching is part of how I work",
+        "evidence": "Mentored 10 students (3 master's students at VisionHealth, 7 at a UAV company), taught AI and AI ethics to colleagues, and was the main speaker at a webinar on agentic AI for around 60 students. Also helped a startup implement an AI-based learning management system.",
+        "facts": [
+          "10 mentees",
+          "~60-student webinar",
+          "AI ethics",
+          "AI-based LMS"
+        ],
+        "for_learning": "I know first-hand where students get stuck, which shapes what an AI tutor should explain, ask and hold back."
+      }
+    ],
+    "approach": {
+      "title": "A textbook-grounded tutor, end to end",
+      "subtitle": "How I would build the AI layer of a learning app that has to stay inside the curriculum: the same pattern I use for grounded GenAI, tuned for students.",
+      "steps": [
+        {
+          "name": "Ingest the book",
+          "detail": "Structure-aware parsing of PDF or EPUB that keeps chapter, section and page for every passage."
+        },
+        {
+          "name": "Index",
+          "detail": "Multilingual embeddings and a vector store, plus keyword search for terms and formulas."
+        },
+        {
+          "name": "Retrieve with citations",
+          "detail": "Top passages with scores; below the threshold the tutor says so instead of guessing."
+        },
+        {
+          "name": "Answer at the student's level",
+          "detail": "An LLM constrained to the retrieved passages, with structured output and the page reference attached."
+        },
+        {
+          "name": "Check understanding",
+          "detail": "A short question generated from the same passage to keep the student actively engaged."
+        }
+      ],
+      "principles": [
+        {
+          "name": "Grounded by default",
+          "detail": "No answer without a source the student can open. Refusal is a feature, not a failure."
+        },
+        {
+          "name": "Measured, not assumed",
+          "detail": "Retrieval and answer quality tracked with evaluation sets (hit@k, MRR, refusal correctness, faithfulness) before and after every change."
+        },
+        {
+          "name": "Built for phones and privacy",
+          "detail": "Lessons from clinical mobile AI: minimal data, on-device where it makes sense, and graceful behaviour offline."
+        }
+      ]
+    }
   },
   "projects": [
     {
       "name": "MedScribe",
-      "tag": "Healthcare GenAI",
+      "tag": "Grounded GenAI",
       "description": "Local-first German/English clinical dictation: faster-whisper transcription, Pydantic-validated notes from a local LLM, and grounded RAG over Qdrant that refuses weak evidence. Engineering demo on synthetic data, not a medical device.",
-      "stack": ["Python", "FastAPI", "faster-whisper", "Qdrant", "Ollama", "Docker"],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "faster-whisper",
+        "Qdrant",
+        "Ollama",
+        "Docker"
+      ],
       "github": "https://github.com/BudhaTronix/medscribe"
     },
     {
       "name": "HiveMind",
       "tag": "Agentic AI",
       "description": "Local-first multi-agent research system: a CEO agent plans a team, managers split the work, workers research with evidence, and verifier and QA agents challenge the result. Governed budgets, permissions, resumable runs and evals.",
-      "stack": ["Python", "asyncio", "Pydantic", "Ollama", "SQLite", "pytest"],
+      "stack": [
+        "Python",
+        "asyncio",
+        "Pydantic",
+        "Ollama",
+        "SQLite",
+        "pytest"
+      ],
       "github": "https://github.com/BudhaTronix/HiveMind"
     },
     {
       "name": "RemoteLlama",
       "tag": "GenAI",
       "description": "Local-first Next.js web app for connecting to a remote Ollama server — ChatGPT-like UI with streaming responses, API proxying to bypass CORS, file upload & text extraction (pdf, docx, csv...), and local persistence.",
-      "stack": ["Next.js 15", "TypeScript", "Tailwind", "Ollama", "IndexedDB"],
+      "stack": [
+        "Next.js 15",
+        "TypeScript",
+        "Tailwind",
+        "Ollama",
+        "IndexedDB"
+      ],
       "github": "https://github.com/BudhaTronix/RemoteLlama"
     },
     {
       "name": "AI Repo Analyzer",
       "tag": "GenAI",
       "description": "Production-ready FastAPI + Gradio app that clones and analyzes public GitHub repositories — architecture insights, dependency breakdowns, risk suggestions, diagrams, and downloadable Markdown reports with optional LLM enrichment.",
-      "stack": ["Python", "FastAPI", "Gradio", "Graphviz", "Docker", "CI"],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Gradio",
+        "Graphviz",
+        "Docker",
+        "CI"
+      ],
       "github": "https://github.com/BudhaTronix/ai-repo-analyzer"
     },
     {
       "name": "CareerCrawler",
       "tag": "GenAI",
       "description": "AI-powered job discovery and career intelligence platform — job scraping & normalization, market analysis, deterministic job ranking, CV/LinkedIn skill-gap analysis, learning recommendations, and a guarded auto-apply engine.",
-      "stack": ["Python", "FastAPI", "Gradio", "SQLite", "APScheduler"],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Gradio",
+        "SQLite",
+        "APScheduler"
+      ],
       "github": "https://github.com/BudhaTronix/career-crawler"
     },
     {
       "name": "JarvisFlow",
-      "tag": "GenAI",
-      "description": "Gesture-controlled brainstorming app — MediaPipe hand tracking in the browser drives a floating mind-map of topic nodes, with full keyboard/mouse accessibility fallbacks and a clean OpenAI service hook for LLM-driven topic expansion.",
-      "stack": ["React", "Vite", "TypeScript", "MediaPipe", "FastAPI"],
+      "tag": "Learning UX",
+      "description": "Gesture-controlled brainstorming and learning app: MediaPipe hand tracking in the browser drives a floating mind-map of topic nodes, with full keyboard and mouse accessibility fallbacks and a clean service hook for LLM-driven topic expansion.",
+      "stack": [
+        "React",
+        "Vite",
+        "TypeScript",
+        "MediaPipe",
+        "FastAPI"
+      ],
       "github": "https://github.com/BudhaTronix/JarvisFlow"
     }
   ],
@@ -96,11 +268,71 @@
     }
   ],
   "skills_grouped": [
-    { "group": "AI / ML", "items": ["PyTorch", "TensorFlow", "TensorFlow.js", "Computer Vision", "Audio AI", "Medical Imaging", "Temporal Modeling", "Explainable AI (XAI)"] },
-    { "group": "GenAI / LLM", "items": ["Ollama", "OpenAI-compatible APIs", "LLM Integration", "Agent Workflows", "FastAPI", "Gradio"] },
-    { "group": "Edge / Mobile", "items": ["On-device Inference", "Real-time Inference", "Model Optimization", "React Native"] },
-    { "group": "MLOps / Backend", "items": ["Docker", "CI/CD", "Multi-GPU Training", "Flask", "Data Pipelines", "API Development"] },
-    { "group": "Languages", "items": ["Python", "TypeScript", "JavaScript", "C++ (exposure)"] }
+    {
+      "group": "AI / ML",
+      "items": [
+        "PyTorch",
+        "TensorFlow",
+        "TensorFlow.js",
+        "Computer Vision",
+        "Audio AI",
+        "Medical Imaging",
+        "Temporal Modeling",
+        "Explainable AI (XAI)"
+      ]
+    },
+    {
+      "group": "GenAI / LLM",
+      "items": [
+        "RAG",
+        "LangGraph",
+        "LangChain",
+        "Agent Workflows",
+        "Qdrant",
+        "Embeddings (BGE-M3)",
+        "Pydantic Structured Outputs",
+        "MCP",
+        "Ollama",
+        "OpenAI-compatible APIs",
+        "faster-whisper",
+        "FastAPI",
+        "Gradio"
+      ]
+    },
+    {
+      "group": "Edge / Mobile",
+      "items": [
+        "React Native",
+        "On-device Inference",
+        "Real-time Inference",
+        "Offline / Online Switching",
+        "Model Optimization",
+        "React",
+        "Next.js"
+      ]
+    },
+    {
+      "group": "MLOps / Backend",
+      "items": [
+        "Docker",
+        "Azure Container Apps",
+        "Azure Monitor",
+        "GitHub Actions CI/CD",
+        "Prometheus",
+        "Data Pipelines",
+        "API Development",
+        "Multi-GPU Training"
+      ]
+    },
+    {
+      "group": "Languages",
+      "items": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "C++"
+      ]
+    }
   ],
   "personal": {
     "hobbies": [
@@ -129,7 +361,12 @@
       "period": "2019 - Jul 2023",
       "grade": "2.0",
       "location": "Magdeburg, Germany",
-      "skills": ["Data Science", "Data Analysis", "Machine Learning", "Knowledge Engineering"]
+      "skills": [
+        "Data Science",
+        "Data Analysis",
+        "Machine Learning",
+        "Knowledge Engineering"
+      ]
     },
     {
       "institution": "Bengal Institute of Technology (under MAKAUT)",
@@ -158,7 +395,14 @@
             "Owning data strategy, model training, validation, and production deployment",
             "Collaborating cross-functionally to ship clinically reliable AI"
           ],
-          "skills": ["Artificial Intelligence (AI)", "Gen AI", "LangGraph", "Azure", "Software Development", "Deep Learning"]
+          "skills": [
+            "Artificial Intelligence (AI)",
+            "Gen AI",
+            "LangGraph",
+            "Azure",
+            "Software Development",
+            "Deep Learning"
+          ]
         },
         {
           "title": "AI Engineer",
@@ -168,7 +412,14 @@
             "Integration of AI into audio and video processing pipelines, leveraging React Native for cross-platform mobile development",
             "Utilization of temporal modeling techniques to enhance efficiency and accuracy in real-time data processing"
           ],
-          "skills": ["Machine Learning", "Python", "TypeScript", "Deep Learning", "TensorFlow.js", "React Native"]
+          "skills": [
+            "Machine Learning",
+            "Python",
+            "TypeScript",
+            "Deep Learning",
+            "TensorFlow.js",
+            "React Native"
+          ]
         }
       ]
     },
@@ -183,7 +434,12 @@
             "Implementing AI-based drone tracking and intelligence solutions, ensuring robustness, performance, and real-world deployability",
             "Mentoring interns, advising leadership on strategy, partnerships, and market positioning, and supporting business development and go-to-market initiatives"
           ],
-          "skills": ["Strategic Planning", "Strategic Consulting", "AI Engineering", "UAV Systems"]
+          "skills": [
+            "Strategic Planning",
+            "Strategic Consulting",
+            "AI Engineering",
+            "UAV Systems"
+          ]
         }
       ]
     },
@@ -201,7 +457,16 @@
             "Prediction of next state of pupil diameter in car for future prediction using LSTM",
             "Using computer vision to detect in-car motion sickness"
           ],
-          "skills": ["Unified Modeling Language (UML)", "Data Science", "Scikit-Learn", "Deep Neural Networks (DNN)", "Linux", "TensorFlow", "Data Analysis", "Explainable AI"]
+          "skills": [
+            "Unified Modeling Language (UML)",
+            "Data Science",
+            "Scikit-Learn",
+            "Deep Neural Networks (DNN)",
+            "Linux",
+            "TensorFlow",
+            "Data Analysis",
+            "Explainable AI"
+          ]
         },
         {
           "title": "Data Science Intern",
@@ -213,7 +478,14 @@
             "Worked on handling large data of face images and face landmark data points for training model",
             "Written custom scripts for extraction of data from video files"
           ],
-          "skills": ["Data Science", "Scikit-Learn", "Deep Neural Networks (DNN)", "Linux", "Data Analysis", "Keras"]
+          "skills": [
+            "Data Science",
+            "Scikit-Learn",
+            "Deep Neural Networks (DNN)",
+            "Linux",
+            "Data Analysis",
+            "Keras"
+          ]
         }
       ]
     },
@@ -232,7 +504,19 @@
             "Fine-tuning model for specific tasks",
             "Implementation is done using CI/CD (Docker)"
           ],
-          "skills": ["Data Science", "Audio Processing", "Scikit-Learn", "Deep Neural Networks (DNN)", "Linux", "TensorFlow", "PyTorch", "Git", "Data Analysis", "Docker", "Flask"]
+          "skills": [
+            "Data Science",
+            "Audio Processing",
+            "Scikit-Learn",
+            "Deep Neural Networks (DNN)",
+            "Linux",
+            "TensorFlow",
+            "PyTorch",
+            "Git",
+            "Data Analysis",
+            "Docker",
+            "Flask"
+          ]
         },
         {
           "title": "Student Research Assistant (Medical Imaging)",
@@ -244,7 +528,16 @@
             "Support for Multi GPU and Multi-threading to enhance training and testing",
             "Using explainable AI to interpret the reasons for classifying a scan as Blur or Not Blur"
           ],
-          "skills": ["Data Science", "Unsupervised Learning", "Scikit-Learn", "Deep Neural Networks (DNN)", "Linux", "Data Analysis", "Medical Imaging", "Explainable AI"]
+          "skills": [
+            "Data Science",
+            "Unsupervised Learning",
+            "Scikit-Learn",
+            "Deep Neural Networks (DNN)",
+            "Linux",
+            "Data Analysis",
+            "Medical Imaging",
+            "Explainable AI"
+          ]
         }
       ]
     },
@@ -269,7 +562,21 @@
             "Used Seaborn and Matplotlib for statistical results visualization",
             "Created a platform-independent container package using Docker"
           ],
-          "skills": ["Data Science", "Scikit-Learn", "Deep Neural Networks (DNN)", "Linux", "TensorFlow", "Data Analysis", "Keras", "OpenCV", "YOLO", "MobileNet-V2", "FaceNet", "Docker", "Flask"]
+          "skills": [
+            "Data Science",
+            "Scikit-Learn",
+            "Deep Neural Networks (DNN)",
+            "Linux",
+            "TensorFlow",
+            "Data Analysis",
+            "Keras",
+            "OpenCV",
+            "YOLO",
+            "MobileNet-V2",
+            "FaceNet",
+            "Docker",
+            "Flask"
+          ]
         }
       ]
     },
@@ -285,7 +592,13 @@
             "Development of Automated validation scripts for pre-deployment to production server",
             "Preparing Functional and Technical Design Documents"
           ],
-          "skills": ["Unified Modeling Language (UML)", "Jira", "Linux", "RESTful WebServices", "Data Analysis"]
+          "skills": [
+            "Unified Modeling Language (UML)",
+            "Jira",
+            "Linux",
+            "RESTful WebServices",
+            "Data Analysis"
+          ]
         }
       ]
     },
@@ -300,8 +613,18 @@
             "Delivered telecom transformation integrations by building service/API layers for reliable data exchange across systems",
             "Onsite SPOC (Kuwait) for the TIBCO stream: coordinated incident triage and aligned offshore delivery with stakeholders"
           ],
-          "achievements": ["Winner of Go Green Zone", "Winner of Big Data Challenge", "The Maestro Award"],
-          "skills": ["Unified Modeling Language (UML)", "Jira", "RESTful WebServices", "TIBCO", "Telecom Integration"]
+          "achievements": [
+            "Winner of Go Green Zone",
+            "Winner of Big Data Challenge",
+            "The Maestro Award"
+          ],
+          "skills": [
+            "Unified Modeling Language (UML)",
+            "Jira",
+            "RESTful WebServices",
+            "TIBCO",
+            "Telecom Integration"
+          ]
         },
         {
           "title": "Intern",
@@ -309,7 +632,11 @@
           "bullets": [
             "Built a monitoring & alerting tool using system health signals—foundation for observability/monitoring practices"
           ],
-          "skills": ["Observability", "Monitoring", "System Health Signals"]
+          "skills": [
+            "Observability",
+            "Monitoring",
+            "System Health Signals"
+          ]
         }
       ]
     }
@@ -342,6 +669,10 @@
     {
       "question": "What papers has he published?",
       "answer": "Budhaditya has 3 peer-reviewed publications: 'Towards Segmenting the Invisible' (first author, AIBIO 2025 / Springer), 'An Automated Tongue Tracker for Quantifying Bulbar Function in ALS' (co-first author, Frontiers in Neurology 2022), and 'TorchEsegeta' (co-author, Applied Sciences 2022). See his Google Scholar profile for details."
+    },
+    {
+      "question": "Is his experience relevant to AI learning or EdTech products?",
+      "answer": "Yes. He has built grounded RAG that cites its sources and refuses when evidence is weak (MedScribe), shipped real-time on-device AI in a React Native app that coaches patients through correct inhaler technique (about 2,300 users, two clinical trials), built a gesture-driven learning and brainstorming app (JarvisFlow), mentored 10 students, spoke to around 60 students on agentic AI, and helped a startup implement an AI-based learning management system."
     }
   ]
 }

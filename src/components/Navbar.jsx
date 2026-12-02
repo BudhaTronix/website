@@ -16,6 +16,7 @@ export default function Navbar({ mode, setMode, theme, setTheme, resetAI, active
   }, [mode]);
 
   const links = [
+    { href: "#learning", id: "learning", label: "Learning" },
     { href: "#about", id: "about", label: "About" },
     { href: "#experience", id: "experience", label: "Experience" },
     { href: "#projects", id: "projects", label: "Projects" },
@@ -44,7 +45,7 @@ export default function Navbar({ mode, setMode, theme, setTheme, resetAI, active
 
         {/* Navigation Links (Classic Mode) */}
         {mode === "classic" && (
-          <ul className="hidden md:flex gap-7 font-mono-ui text-[11px] uppercase tracking-[0.18em]">
+          <ul className="hidden md:flex gap-4 lg:gap-7 whitespace-nowrap font-mono-ui text-[11px] uppercase tracking-[0.18em]">
             {links.map((link) => (
               <li key={link.id}>
                 <a
@@ -86,9 +87,9 @@ export default function Navbar({ mode, setMode, theme, setTheme, resetAI, active
           )}
           {/* CV Download */}
           <a
-            href="/cv.pdf"
+            href="/cv.pdf?v=2026-12"
             download="Budhaditya_Mukhopadhyay_CV.pdf"
-            className="btn-solid hidden sm:inline-flex items-center px-4 py-1.5 text-[11px] font-mono-ui uppercase tracking-[0.15em]"
+            className="btn-solid hidden sm:inline-flex items-center whitespace-nowrap px-4 py-1.5 text-[11px] font-mono-ui uppercase tracking-[0.15em]"
             title="Download CV (PDF)"
           >
             CV ↓
@@ -166,7 +167,7 @@ export default function Navbar({ mode, setMode, theme, setTheme, resetAI, active
             ))}
             <li className="pt-3 hairline-t mt-2">
               <a
-                href="/cv.pdf"
+                href="/cv.pdf?v=2026-12"
                 download="Budhaditya_Mukhopadhyay_CV.pdf"
                 onClick={() => setMobileOpen(false)}
                 className="btn-solid inline-flex items-center px-4 py-2 text-[11px] uppercase tracking-[0.15em]"

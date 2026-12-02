@@ -1,5 +1,8 @@
 // Generates public/cv.pdf from cv/cv.html using headless Microsoft Edge.
 // Usage: npm run cv
+// NOTE (Dec 2026): public/cv.pdf is currently the newer CV exported from the
+// application pipeline, not cv/cv.html. Running this script will overwrite it
+// with the older cv.html version unless cv.html is updated first.
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";

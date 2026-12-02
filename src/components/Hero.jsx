@@ -172,7 +172,7 @@ export default function Hero({ theme, setMode, setIsEasterEgg, isEasterEgg }) {
               Ask my AI ↗
             </button>
             <a
-              href="/cv.pdf"
+              href="/cv.pdf?v=2026-12"
               download="Budhaditya_Mukhopadhyay_CV.pdf"
               className="btn-ghost px-6 py-3 text-sm"
             >
