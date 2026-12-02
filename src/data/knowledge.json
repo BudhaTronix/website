@@ -116,47 +116,7 @@
         ],
         "for_learning": "I know first-hand where students get stuck, which shapes what an AI tutor should explain, ask and hold back."
       }
-    ],
-    "approach": {
-      "title": "A textbook-grounded tutor, end to end",
-      "subtitle": "How I would build the AI layer of a learning app that has to stay inside the curriculum: the same pattern I use for grounded GenAI, tuned for students.",
-      "steps": [
-        {
-          "name": "Ingest the book",
-          "detail": "Structure-aware parsing of PDF or EPUB that keeps chapter, section and page for every passage."
-        },
-        {
-          "name": "Index",
-          "detail": "Multilingual embeddings and a vector store, plus keyword search for terms and formulas."
-        },
-        {
-          "name": "Retrieve with citations",
-          "detail": "Top passages with scores; below the threshold the tutor says so instead of guessing."
-        },
-        {
-          "name": "Answer at the student's level",
-          "detail": "An LLM constrained to the retrieved passages, with structured output and the page reference attached."
-        },
-        {
-          "name": "Check understanding",
-          "detail": "A short question generated from the same passage to keep the student actively engaged."
-        }
-      ],
-      "principles": [
-        {
-          "name": "Grounded by default",
-          "detail": "No answer without a source the student can open. Refusal is a feature, not a failure."
-        },
-        {
-          "name": "Measured, not assumed",
-          "detail": "Retrieval and answer quality tracked with evaluation sets (hit@k, MRR, refusal correctness, faithfulness) before and after every change."
-        },
-        {
-          "name": "Built for phones and privacy",
-          "detail": "Lessons from clinical mobile AI: minimal data, on-device where it makes sense, and graceful behaviour offline."
-        }
-      ]
-    }
+    ]
   },
   "projects": [
     {
