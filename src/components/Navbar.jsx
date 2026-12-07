@@ -16,8 +16,8 @@ export default function Navbar({ mode, setMode, theme, setTheme, resetAI, active
   }, [mode]);
 
   const links = [
-    { href: "#learning", id: "learning", label: "Learning" },
     { href: "#about", id: "about", label: "About" },
+    { href: "#learning", id: "learning", label: "Learning" },
     { href: "#experience", id: "experience", label: "Experience" },
     { href: "#projects", id: "projects", label: "Projects" },
     { href: "#services", id: "services", label: "Services" },
